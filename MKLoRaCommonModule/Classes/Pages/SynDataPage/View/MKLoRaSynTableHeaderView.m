@@ -61,6 +61,10 @@ static CGFloat const buttonSpace = 10.f;
         _msgLabel.textColor = DEFAULT_TEXT_COLOR;
         _msgLabel.textAlignment = NSTextAlignmentCenter;
         _msgLabel.font = MKFont(12.f);
+        //按钮宽度固定为40，文字较长(如Export)时自动缩小字号，避免被裁切
+        _msgLabel.adjustsFontSizeToFitWidth = YES;
+        _msgLabel.minimumScaleFactor = 0.6f;
+        _msgLabel.lineBreakMode = NSLineBreakByClipping;
     }
     return _msgLabel;
 }
