@@ -133,11 +133,8 @@ MKLoRaTxPowerCellDelegate>
         return self.section2List.count;
     }
     if (section == 3) {
-        BOOL alwaysShowTimeout = NO;
-        if ([self.protocol respondsToSelector:@selector(bleSettingsPageAlwaysShowBroadcastTimeout)]) {
-            alwaysShowTimeout = [self.protocol bleSettingsPageAlwaysShowBroadcastTimeout];
-        }
-        return ((self.protocol.beaconMode && !alwaysShowTimeout) ? 0 : self.section3List.count);
+        // Beacon Mode 开启时才显示 Broadcast Timeout，关闭时隐藏
+        return (self.protocol.beaconMode ? self.section3List.count : 0);
     }
     if (section == 4) return self.section4List.count;
     if (section == 5) return (self.protocol.needPassword ? self.section5List.count : 0);

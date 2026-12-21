@@ -43,7 +43,7 @@ NS_ASSUME_NONNULL_BEGIN
 /// ADV Name 最大输入长度，不实现默认 16（AF/AI 为 20）
 @property (nonatomic, assign) NSInteger bleSettingsPageAdvNameMaxLength;
 
-/// Beacon Mode 开启时是否仍显示 Broadcast Timeout，不实现默认 NO（Beacon Mode 下隐藏）
+/// 已废弃：Broadcast Timeout 行仅由 Beacon Mode 开关控制（开启显示，关闭隐藏），该属性不再参与判断
 @property (nonatomic, assign) BOOL bleSettingsPageAlwaysShowBroadcastTimeout;
 
 /// 页面标题，不实现默认 Bluetooth Settings
