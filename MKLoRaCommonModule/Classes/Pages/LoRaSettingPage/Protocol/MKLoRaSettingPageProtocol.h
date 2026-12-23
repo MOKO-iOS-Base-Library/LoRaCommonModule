@@ -108,6 +108,17 @@ NS_ASSUME_NONNULL_BEGIN
 - (NSArray <NSString *>*)DRLValueList;
 - (NSArray <NSString *>*)DRHValueList;
 
+@optional
+
+/// CH 行的灰色提示语，不实现时使用默认文案
+- (NSString *)CHNoteMsg;
+
+/// Duty-cycle 行的灰色提示语，不实现时使用默认文案
+- (NSString *)dutyCycleNoteMsg;
+
+/// DR For Join 行的灰色提示语，不实现时使用默认文案
+- (NSString *)DRForJoinNoteMsg;
+
 @end
 
 NS_ASSUME_NONNULL_END
