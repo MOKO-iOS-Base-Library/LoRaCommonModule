@@ -104,6 +104,9 @@ MKLoRaTimeSegmentedCellDelegate>
         return cell;
     }
     MKLoRaTimeSegmentedCell *cell = [MKLoRaTimeSegmentedCell initCellWithTableView:tableView];
+    if ([self.protocol respondsToSelector:@selector(timePointMinuteGearList)]) {
+        cell.minuteGearList = [self.protocol timePointMinuteGearList];
+    }
     cell.dataModel = self.section2List[indexPath.row];
     cell.delegate = self;
     [cell resetFlagForFrame];

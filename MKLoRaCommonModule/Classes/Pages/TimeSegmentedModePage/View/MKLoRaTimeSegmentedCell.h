@@ -76,6 +76,9 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, weak)id <MKLoRaTimeSegmentedCellDelegate>delegate;
 
+/// 分钟档位展示列表，不设置时默认 00~59
+@property (nonatomic, copy)NSArray <NSString *> *minuteGearList;
+
 + (MKLoRaTimeSegmentedCell *)initCellWithTableView:(UITableView *)tableView;
 
 - (BOOL)canReset;
