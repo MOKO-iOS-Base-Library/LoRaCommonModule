@@ -60,7 +60,9 @@ static CGFloat const hourButtonHeight = 25.f;
 
 @property (nonatomic, strong)NSMutableArray *hourList;
 
-@property (nonatomic, strong)NSMutableArray *minuteGearList;
+@property (nonatomic, strong)NSMutableArray *defaultMinuteGearList;
+
+- (NSArray <NSString *> *)currentMinuteGearList;
 
 @end
 
@@ -269,14 +271,14 @@ static CGFloat const hourButtonHeight = 25.f;
     if (_dataModel.startHour < self.hourList.count) {
         [self.startHourButton setTitle:self.hourList[_dataModel.startHour] forState:UIControlStateNormal];
     }
-    if (_dataModel.startMinuteGear < self.minuteGearList.count) {
-        [self.startMiniuteButton setTitle:self.minuteGearList[_dataModel.startMinuteGear] forState:UIControlStateNormal];
+    if (_dataModel.startMinuteGear < self.currentMinuteGearList.count) {
+        [self.startMiniuteButton setTitle:self.currentMinuteGearList[_dataModel.startMinuteGear] forState:UIControlStateNormal];
     }
     if (_dataModel.endHour < self.hourList.count) {
         [self.endHourButton setTitle:self.hourList[_dataModel.endHour] forState:UIControlStateNormal];
     }
-    if (_dataModel.endMinuteGear < self.minuteGearList.count) {
-        [self.endMiniuteButton setTitle:self.minuteGearList[_dataModel.endMinuteGear] forState:UIControlStateNormal];
+    if (_dataModel.endMinuteGear < self.currentMinuteGearList.count) {
+        [self.endMiniuteButton setTitle:self.currentMinuteGearList[_dataModel.endMinuteGear] forState:UIControlStateNormal];
     }
     self.intervalMsgLabel.text = [NSString stringWithFormat:@"Report Interval %@",@(_dataModel.index + 1)];
     self.intervalTextField.text = SafeStr(_dataModel.interval);
@@ -301,7 +303,7 @@ static CGFloat const hourButtonHeight = 25.f;
         if (minute.length == 1) {
             minute = [@"0" stringByAppendingString:minute];
         }
-        [self.minuteGearList addObject:minute];
+        [self.defaultMinuteGearList addObject:minute];
     }
     
     for (NSInteger i = 0; i < 25; i ++) {
@@ -362,16 +364,17 @@ static CGFloat const hourButtonHeight = 25.f;
     UIButton *miniuteButton = (start ? self.startMiniuteButton : self.endMiniuteButton);
     
     NSInteger selectedRow = 0;
-    for (NSInteger i = 0; i < self.minuteGearList.count; i ++) {
-        if ([miniuteButton.titleLabel.text isEqualToString:self.minuteGearList[i]]) {
+    NSArray <NSString *> *minuteGearList = self.currentMinuteGearList;
+    for (NSInteger i = 0; i < minuteGearList.count; i ++) {
+        if ([miniuteButton.titleLabel.text isEqualToString:minuteGearList[i]]) {
             selectedRow = i;
             break;
         }
     }
     
     MKPickerView *pickView = [[MKPickerView alloc] init];
-    [pickView showPickViewWithDataList:self.minuteGearList selectedRow:selectedRow block:^(NSInteger currentRow) {
-        [miniuteButton setTitle:self.minuteGearList[currentRow] forState:UIControlStateNormal];
+    [pickView showPickViewWithDataList:minuteGearList selectedRow:selectedRow block:^(NSInteger currentRow) {
+        [miniuteButton setTitle:minuteGearList[currentRow] forState:UIControlStateNormal];
         if ([self.delegate respondsToSelector:@selector(mk_loraModule_timeSegmentedCell_minuteGearButtonPressed:start:minuteGear:)]) {
             [self.delegate mk_loraModule_timeSegmentedCell_minuteGearButtonPressed:self.dataModel.index start:start minuteGear:currentRow];
         }
@@ -521,11 +524,18 @@ static CGFloat const hourButtonHeight = 25.f;
     return _hourList;
 }
 
-- (NSMutableArray *)minuteGearList {
-    if (!_minuteGearList) {
-        _minuteGearList = [NSMutableArray array];
+- (NSMutableArray *)defaultMinuteGearList {
+    if (!_defaultMinuteGearList) {
+        _defaultMinuteGearList = [NSMutableArray array];
     }
-    return _minuteGearList;
+    return _defaultMinuteGearList;
+}
+
+- (NSArray <NSString *> *)currentMinuteGearList {
+    if (self.minuteGearList.count > 0) {
+        return self.minuteGearList;
+    }
+    return self.defaultMinuteGearList;
 }
 
 @end

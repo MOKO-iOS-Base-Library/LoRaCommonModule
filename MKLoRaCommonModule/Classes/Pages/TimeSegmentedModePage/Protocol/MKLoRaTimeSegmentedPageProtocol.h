@@ -26,4 +26,7 @@
 /// 页面标题，不实现时使用默认值
 @property (nonatomic, copy)NSString *pageTitle;
 
+/// 时间点的分钟档位展示列表，不实现时使用默认的 00~59
+- (nullable NSArray <NSString *> *)timePointMinuteGearList;
+
 @end
