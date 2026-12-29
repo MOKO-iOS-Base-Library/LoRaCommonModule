@@ -33,6 +33,36 @@ NS_ASSUME_NONNULL_BEGIN
 /// Trigger Mode 下拉列表，不实现时使用默认列表
 @property (nonatomic, copy)NSArray<NSString *> *triggerModeDataList;
 
+/// 持续报警下的定位上报间隔，单位秒，不实现时不展示
+@property (nonatomic, copy)NSString *interval;
+
+/// 报警结束方式，0:Continuous 1:By Count 2:By Duration，不实现时不展示
+@property (nonatomic, assign)NSInteger endMethod;
+
+/// 按次数结束下的定位次数，不实现时不展示
+@property (nonatomic, copy)NSString *fixCount;
+
+/// 按次数结束下的定位间隔，单位秒，不实现时不展示
+@property (nonatomic, copy)NSString *fixIntervalByCount;
+
+/// 按时长结束下的超时时长，单位秒，不实现时不展示
+@property (nonatomic, copy)NSString *timeoutByDuration;
+
+/// 按时长结束下的定位间隔，单位秒，不实现时不展示
+@property (nonatomic, copy)NSString *fixIntervalByDuration;
+
+/// 报警蜂鸣器声效，0:No 1:Alarm 2:Normal，不实现时不展示
+@property (nonatomic, assign)NSInteger buzzer;
+
+/// 报警马达震动强度，0~100，不实现时不展示
+@property (nonatomic, copy)NSString *motorIntensity;
+
+/// 报警结束方式下拉列表，不实现时使用默认列表
+@property (nonatomic, copy)NSArray<NSString *> *endMethodDataList;
+
+/// 蜂鸣器声效下拉列表，不实现时使用默认列表
+@property (nonatomic, copy)NSArray<NSString *> *buzzerDataList;
+
 @end
 
 NS_ASSUME_NONNULL_END

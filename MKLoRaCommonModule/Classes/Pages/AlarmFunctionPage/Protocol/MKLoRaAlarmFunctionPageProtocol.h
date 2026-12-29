@@ -30,6 +30,15 @@ NS_ASSUME_NONNULL_BEGIN
 /// SOS Alarm Settings 子页的数据源，不实现时子页无数据
 @property (nonatomic, strong, nullable) id <MKLoRaSosAlarmSettingsPageProtocol> sosAlarmSettingsProtocol;
 
+/// Alarm Type 下拉列表，不实现时使用默认列表
+@property (nonatomic, copy)NSArray<NSString *> *alarmTypeDataList;
+
+/// 报警优先级，0:SOS报警优先 1:后续报警优先 2:当前报警优先，不实现时不展示
+@property (nonatomic, assign)NSInteger priority;
+
+/// 报警优先级下拉列表，不实现时使用默认列表
+@property (nonatomic, copy)NSArray<NSString *> *priorityDataList;
+
 @end
 
 NS_ASSUME_NONNULL_END

@@ -151,6 +151,13 @@ MKLoRaAlarmFunctionCellDelegate>
         self.protocol.alarmType = dataListIndex;
         return;
     }
+    if (index == 1) {
+        //Alarm Priority
+        MKTextButtonCellModel *cellModel = self.section0List[1];
+        cellModel.dataListIndex = dataListIndex;
+        self.protocol.priority = dataListIndex;
+        return;
+    }
 }
 
 #pragma mark - MKLoRaAlarmFunctionCellDelegate
@@ -202,9 +209,18 @@ MKLoRaAlarmFunctionCellDelegate>
     MKTextButtonCellModel *cellModel = [[MKTextButtonCellModel alloc] init];
     cellModel.index = 0;
     cellModel.msg = @"Alarm Type";
-    cellModel.dataList = @[@"NO",@"Alert",@"SOS"];
+    cellModel.dataList = [self alarmTypeDataList];
     cellModel.dataListIndex = self.protocol.alarmType;
     [self.section0List addObject:cellModel];
+    
+    if ([self.protocol respondsToSelector:@selector(priority)]) {
+        MKTextButtonCellModel *priorityCellModel = [[MKTextButtonCellModel alloc] init];
+        priorityCellModel.index = 1;
+        priorityCellModel.msg = @"Alarm Priority";
+        priorityCellModel.dataList = [self priorityDataList];
+        priorityCellModel.dataListIndex = self.protocol.priority;
+        [self.section0List addObject:priorityCellModel];
+    }
 }
 
 - (void)loadSection1Datas {
@@ -223,6 +239,28 @@ MKLoRaAlarmFunctionCellDelegate>
     cellModel2.leftMsg = @"SOS Alarm Settings";
     cellModel2.showRightIcon = YES;
     [self.section2List addObject:cellModel2];
+}
+
+#pragma mark - alarm type
+- (NSArray<NSString *> *)alarmTypeDataList {
+    if ([self.protocol respondsToSelector:@selector(alarmTypeDataList)]) {
+        NSArray<NSString *> *list = self.protocol.alarmTypeDataList;
+        if (list.count) {
+            return list;
+        }
+    }
+    return @[@"NO",@"Alert",@"SOS"];
+}
+
+#pragma mark - alarm priority
+- (NSArray<NSString *> *)priorityDataList {
+    if ([self.protocol respondsToSelector:@selector(priorityDataList)]) {
+        NSArray<NSString *> *list = self.protocol.priorityDataList;
+        if (list.count) {
+            return list;
+        }
+    }
+    return @[@"SOS Alarm First",@"Subsequent Alarm First",@"Current Alarm First"];
 }
 
 #pragma mark - UI
