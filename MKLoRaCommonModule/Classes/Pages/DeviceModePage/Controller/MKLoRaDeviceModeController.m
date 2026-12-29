@@ -168,6 +168,7 @@ MKTextButtonCellDelegate>
     cellModel.msg = @"Device Mode";
     cellModel.dataList = dataList;
     cellModel.dataListIndex = self.protocol.mode;
+    cellModel.buttonLabelFont = MKFont(12.f);
     [self.section0List addObject:cellModel];
 }
 
