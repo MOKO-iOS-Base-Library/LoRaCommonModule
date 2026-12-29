@@ -224,6 +224,11 @@ MKLoRaAlarmFunctionCellDelegate>
 }
 
 - (void)loadSection1Datas {
+    if ([self.protocol respondsToSelector:@selector(alarmFunctionPageHideExitTime)]
+        && [self.protocol alarmFunctionPageHideExitTime]) {
+        //不需要展示Exit Alarm Type
+        return;
+    }
     MKLoRaAlarmFunctionCellModel *cellModel = [[MKLoRaAlarmFunctionCellModel alloc] init];
     cellModel.exitTime = self.protocol.exitTime;
     [self.section1List addObject:cellModel];

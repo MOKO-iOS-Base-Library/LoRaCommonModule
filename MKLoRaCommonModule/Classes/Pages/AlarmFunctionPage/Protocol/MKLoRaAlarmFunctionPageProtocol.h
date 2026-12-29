@@ -39,6 +39,9 @@ NS_ASSUME_NONNULL_BEGIN
 /// 报警优先级下拉列表，不实现时使用默认列表
 @property (nonatomic, copy)NSArray<NSString *> *priorityDataList;
 
+/// 是否隐藏Exit Alarm Type(退出报警按键时长)设置项，不实现时展示
+- (BOOL)alarmFunctionPageHideExitTime;
+
 @end
 
 NS_ASSUME_NONNULL_END
