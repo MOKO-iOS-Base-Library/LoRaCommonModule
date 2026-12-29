@@ -163,12 +163,18 @@ MKTextButtonCellDelegate>
     if (!dataList.count) {
         dataList = @[@"Standby Mode", @"Timing Mode", @"Periodic Mode", @"Motion Mode"];
     }
+    CGFloat buttonTitleWidth = 0.f;
+    for (NSString *title in dataList) {
+        CGSize titleSize = [title sizeWithAttributes:@{NSFontAttributeName:MKFont(12.f)}];
+        buttonTitleWidth = MAX(buttonTitleWidth, titleSize.width);
+    }
     MKTextButtonCellModel *cellModel = [[MKTextButtonCellModel alloc] init];
     cellModel.index = 0;
     cellModel.msg = @"Device Mode";
     cellModel.dataList = dataList;
     cellModel.dataListIndex = self.protocol.mode;
     cellModel.buttonLabelFont = MKFont(12.f);
+    cellModel.buttonWidth = MAX(130.f, buttonTitleWidth + 20.f);
     [self.section0List addObject:cellModel];
 }
 
