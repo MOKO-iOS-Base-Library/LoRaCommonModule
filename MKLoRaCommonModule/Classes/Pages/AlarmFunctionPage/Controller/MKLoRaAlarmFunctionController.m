@@ -70,20 +70,26 @@ MKLoRaAlarmFunctionCellDelegate>
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 2 && indexPath.row == 0) {
         //Alert Alarm Settings
-        MKLoRaAlertAlarmSettingsController *vc = [self alertAlarmSettingsController];
+        UIViewController *vc = [self alertAlarmSettingsController];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 2 && indexPath.row == 1) {
         //SOS Alarm Settings
-        MKLoRaSosAlarmSettingsController *vc = [self sosAlarmSettingsController];
+        UIViewController *vc = [self sosAlarmSettingsController];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
 }
 
 #pragma mark - sub page
-- (MKLoRaAlertAlarmSettingsController *)alertAlarmSettingsController {
+- (UIViewController *)alertAlarmSettingsController {
+    if ([self.protocol respondsToSelector:@selector(alertAlarmSettingsPageController)]) {
+        UIViewController *customVC = [self.protocol alertAlarmSettingsPageController];
+        if (customVC) {
+            return customVC;
+        }
+    }
     MKLoRaAlertAlarmSettingsController *vc = [[MKLoRaAlertAlarmSettingsController alloc] init];
     if ([self.protocol respondsToSelector:@selector(alertAlarmSettingsProtocol)]) {
         vc.protocol = self.protocol.alertAlarmSettingsProtocol;
@@ -91,7 +97,13 @@ MKLoRaAlarmFunctionCellDelegate>
     return vc;
 }
 
-- (MKLoRaSosAlarmSettingsController *)sosAlarmSettingsController {
+- (UIViewController *)sosAlarmSettingsController {
+    if ([self.protocol respondsToSelector:@selector(sosAlarmSettingsPageController)]) {
+        UIViewController *customVC = [self.protocol sosAlarmSettingsPageController];
+        if (customVC) {
+            return customVC;
+        }
+    }
     MKLoRaSosAlarmSettingsController *vc = [[MKLoRaSosAlarmSettingsController alloc] init];
     if ([self.protocol respondsToSelector:@selector(sosAlarmSettingsProtocol)]) {
         vc.protocol = self.protocol.sosAlarmSettingsProtocol;

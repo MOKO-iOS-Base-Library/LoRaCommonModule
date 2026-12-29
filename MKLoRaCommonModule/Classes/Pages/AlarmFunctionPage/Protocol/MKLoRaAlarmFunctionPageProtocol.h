@@ -42,6 +42,12 @@ NS_ASSUME_NONNULL_BEGIN
 /// 是否隐藏Exit Alarm Type(退出报警按键时长)设置项，不实现时展示
 - (BOOL)alarmFunctionPageHideExitTime;
 
+/// 自定义Alert Alarm Settings页面，实现后优先使用该页面
+- (nullable UIViewController *)alertAlarmSettingsPageController;
+
+/// 自定义SOS Alarm Settings页面，实现后优先使用该页面
+- (nullable UIViewController *)sosAlarmSettingsPageController;
+
 @end
 
 NS_ASSUME_NONNULL_END
