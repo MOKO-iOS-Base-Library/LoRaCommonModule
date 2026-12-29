@@ -221,7 +221,7 @@ MKLoRaAlarmFunctionCellDelegate>
     MKTextButtonCellModel *cellModel = [[MKTextButtonCellModel alloc] init];
     cellModel.index = 0;
     cellModel.msg = @"Alarm Type";
-    cellModel.buttonLabelFont = MKFont(13.f);
+    cellModel.buttonLabelFont = MKFont(11.f);
     cellModel.dataList = [self alarmTypeDataList];
     cellModel.dataListIndex = self.protocol.alarmType;
     [self.section0List addObject:cellModel];
@@ -230,7 +230,7 @@ MKLoRaAlarmFunctionCellDelegate>
         MKTextButtonCellModel *priorityCellModel = [[MKTextButtonCellModel alloc] init];
         priorityCellModel.index = 1;
         priorityCellModel.msg = @"Alarm Priority";
-        priorityCellModel.buttonLabelFont = MKFont(13.f);
+        priorityCellModel.buttonLabelFont = MKFont(11.f);
         priorityCellModel.dataList = [self priorityDataList];
         priorityCellModel.dataListIndex = self.protocol.priority;
         [self.section0List addObject:priorityCellModel];
