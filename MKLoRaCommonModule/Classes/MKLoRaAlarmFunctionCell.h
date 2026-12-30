@@ -1,1 +1,1 @@
-#import "Pages/AlarmFunctionPage/View/MKLoRaAlarmFunctionCell.h"
+#import "Views/MKLoRaAlarmFunctionCell/MKLoRaAlarmFunctionCell.h"
