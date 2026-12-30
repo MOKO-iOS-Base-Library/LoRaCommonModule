@@ -2,6 +2,8 @@
 #import "Pages/TimeSegmentedModePage/Model/MKLoRaTimeSegmentedTimePeriodModel.h"
 #import "Common/Protocol/MKLoRaDeviceModePageBaseProtocol.h"
 
+NS_ASSUME_NONNULL_BEGIN
+
 @protocol MKLoRaTimeSegmentedPageProtocol <MKLoRaDeviceModePageBaseProtocol>
 
 /// 最大可以添加的时间点个数，默认3
@@ -30,3 +32,5 @@
 - (nullable NSArray <NSString *> *)timePointMinuteGearList;
 
 @end
+
+NS_ASSUME_NONNULL_END

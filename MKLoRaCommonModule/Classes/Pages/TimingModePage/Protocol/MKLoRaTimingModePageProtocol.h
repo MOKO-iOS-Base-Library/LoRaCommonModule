@@ -2,6 +2,8 @@
 #import "Pages/TimingModePage/Model/MKLoRaTimingModeTimePointModel.h"
 #import "Common/Protocol/MKLoRaDeviceModePageBaseProtocol.h"
 
+NS_ASSUME_NONNULL_BEGIN
+
 @protocol MKLoRaTimingModePageProtocol <MKLoRaDeviceModePageBaseProtocol>
 
 /// 最大可以添加的时间点个数，默认10
@@ -33,3 +35,5 @@
 - (NSArray <NSString *> * _Nullable)timePointMinuteGearList;
 
 @end
+
+NS_ASSUME_NONNULL_END
