@@ -11,6 +11,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface MKLoRaAlarmFunctionCellModel : NSObject
 
+@property (nonatomic, copy)NSString *msg;
+
 @property (nonatomic, copy)NSString *exitTime;
 
 @end

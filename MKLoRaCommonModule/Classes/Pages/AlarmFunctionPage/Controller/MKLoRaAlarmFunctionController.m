@@ -19,7 +19,7 @@
 #import "MKTextButtonCell.h"
 #import "MKNormalTextCell.h"
 
-#import "Pages/AlarmFunctionPage/View/MKLoRaAlarmFunctionCell.h"
+#import "Views/MKLoRaAlarmFunctionCell/MKLoRaAlarmFunctionCell.h"
 
 #import "Pages/AlertAlarmSettingsPage/Controller/MKLoRaAlertAlarmSettingsController.h"
 #import "Pages/SosAlarmSettingsPage/Controller/MKLoRaSosAlarmSettingsController.h"

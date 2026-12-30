@@ -52,7 +52,7 @@
     [super layoutSubviews];
     [self.msgLabel mas_remakeConstraints:^(MASConstraintMaker *make) {
         make.left.mas_equalTo(15.f);
-        make.width.mas_equalTo(120.f);
+        make.width.mas_equalTo(150.f);
         make.centerY.mas_equalTo(self.contentView.mas_centerY);
         make.height.mas_equalTo(MKFont(14.f).lineHeight);
     }];
@@ -83,6 +83,7 @@
     if (!_dataModel || ![_dataModel isKindOfClass:MKLoRaAlarmFunctionCellModel.class]) {
         return;
     }
+    self.msgLabel.text = (_dataModel.msg.length > 0 ? _dataModel.msg : @"Exit Alarm Type");
     self.textField.text = SafeStr(_dataModel.exitTime);
 }
 
